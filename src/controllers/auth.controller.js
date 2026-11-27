@@ -58,7 +58,7 @@ export const loginUser = async (req, res, next) => {
         }
 
         //check if email exist 
-        const user = await User.findOne({email}).select("-password");
+        const user = await User.findOne({email});
 
         if(!user){
             return res.status(404).json({
@@ -68,7 +68,7 @@ export const loginUser = async (req, res, next) => {
         }
 
         //compare password
-        const isMatch = await user.comparePassword(password);
+        const isMatch = await user.comparePasswords(password);
         if(!isMatch){
             return res.status(401).json({
                 success: false,
