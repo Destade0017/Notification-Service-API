@@ -32,7 +32,13 @@ export const sendEmail = async ({ to, subject, text, html }) => {
             text,
             html,
         })
-    } catch (error) {
 
+        console.log(`Email sent: ${info.messageId}`);
+        console.log(`Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
+
+        return info;
+    } catch (error) {
+        console.log("Failed to send email:", error.message);
+        throw error;
     }
 }
