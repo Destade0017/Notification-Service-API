@@ -17,4 +17,5 @@ app.get("/health", (req, res) => {
         timestamps: new Date()
     })
 })
+
 export default app;
