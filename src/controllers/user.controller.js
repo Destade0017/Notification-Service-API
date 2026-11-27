@@ -1,48 +1,6 @@
 import mongoose from "mongoose";
 import { User } from "../models/User.js";
 
-//create a new user
-export const createUser = async (req, res, next) => {
-    try {
-        const { name, email, password, phoneNumber } = req.body;
-
-        //basic validation
-        if(!name || !email ||!password || !phoneNumber){
-            return res.status(400).json({
-                success: false,
-                message: "Incomplete Credentials"
-            })
-        }
-
-        //check if user exists before 
-        const exisitingUser = await User.findOne({ email });
-
-        if(exisitingUser) {
-            return res.status(404).json({
-                success: false,
-                message: "User exisits already"
-            })
-        }
-
-        const user = await User.create({
-            name,
-            email,
-            password,
-            phoneNumber,
-        });
-
-        user.password = undefined;
-
-        return res.status(201).json({
-            success: true,
-            message: "User successfully created!",
-            user,
-        })
-
-    } catch (error) {
-        next(error);
-    }
-}
 
 //get a user 
 export const getUser = async (req, res, next) => {
@@ -77,7 +35,7 @@ export const getUser = async (req, res, next) => {
     }
 }
 
-
+//get all users
 export const getAllUsers = async (req, res, next) => {
     try {
         const users = await User.find().select("-password");
@@ -85,6 +43,7 @@ export const getAllUsers = async (req, res, next) => {
         return res.status(200).json({
             success: true,
             message: "Users fetched!",
+            totalUsers: users.length,
             users,
         });
     } catch (error) {

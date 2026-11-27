@@ -1,6 +1,7 @@
 import express from "express";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import userRoutes from "./routes /user.routes.js";
+import authRoutes from "./routes /auth.routes.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get("/health", (req, res) => {
 })
 
 //app routes 
+app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 
 app.use(errorHandler);
