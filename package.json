@@ -17,5 +17,10 @@
   "bugs": {
     "url": "https://github.com/Destade0017/Notification-Service-API/issues"
   },
-  "homepage": "https://github.com/Destade0017/Notification-Service-API#readme"
+  "homepage": "https://github.com/Destade0017/Notification-Service-API#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  }
 }
