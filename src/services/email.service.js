@@ -14,7 +14,7 @@ const getTransporter = async () => {
         auth: {
             user: testAccount.user,
             pass: testAccount.pass,
-        };
+        }
     });
 
     return transporter;
