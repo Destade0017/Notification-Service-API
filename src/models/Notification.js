@@ -17,13 +17,15 @@ const notificationSchema = new mongoose.Schema({
     type: {
         type: String,
         required: true,
-        enum: ["INFO", "SUCCESS", "ERROR"],
-        default: "INFO",
+        enum: ["Notification", "Alert", "Message", "Update", "Announcement"],
+        default: "Notification",
     },
     isRead: {
         type: Boolean,
         default: false,
     },
+}, {
+    timestamps: true
 });
 
 export const Notification = mongoose.model("Notification", notificationSchema);
