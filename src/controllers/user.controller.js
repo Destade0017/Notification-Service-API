@@ -23,6 +23,17 @@ export const createUser = async (req, res) => {
             })
         }
 
+        const user = await User.create({
+            name,
+            email,
+            phoneNumber,
+        })
+
+        return res.status(201).json({
+            success: true,
+            message: "User successfully created!"
+        })
+
     } catch (error) {
         next(error);
     }
