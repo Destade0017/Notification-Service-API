@@ -1,5 +1,5 @@
 import { User } from "../models/User.js";
-import mongoose from "mongoose";
+import { sendEmail } from "../services/email.service.js";
 
 //register a new user
 export const registerUser = async (req, res, next) => {
@@ -7,7 +7,7 @@ export const registerUser = async (req, res, next) => {
         const { name, email, password, phoneNumber } = req.body;
 
         //basic validation
-        if(!name || !email ||!password || !phoneNumber){
+        if (!name || !email || !password || !phoneNumber) {
             return res.status(400).json({
                 success: false,
                 message: "Incomplete Credentials"
@@ -17,8 +17,8 @@ export const registerUser = async (req, res, next) => {
         //check if user exists before 
         const exisitingUser = await User.findOne({ email });
 
-        if(exisitingUser) {
-            return res.status(404).json({
+        if (exisitingUser) {
+            return res.status(400).json({
                 success: false,
                 message: "User exisits already"
             })
@@ -32,6 +32,12 @@ export const registerUser = async (req, res, next) => {
         });
 
         user.password = undefined;
+
+        await sendEmail({
+            to: user.email,
+            subject: "Welcome to Notification Service",
+            text: `Hello ${user.name}, your account has been created successfully`
+        })
 
         return res.status(201).json({
             success: true,
@@ -50,7 +56,7 @@ export const loginUser = async (req, res, next) => {
         const { email, password } = req.body;
 
         //basic validation
-        if(!email || !password){
+        if (!email || !password) {
             return res.status(400).json({
                 success: false,
                 message: 'All fields are required',
@@ -58,9 +64,9 @@ export const loginUser = async (req, res, next) => {
         }
 
         //check if email exist 
-        const user = await User.findOne({email});
+        const user = await User.findOne({ email });
 
-        if(!user){
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 message: 'User not found',
@@ -69,12 +75,14 @@ export const loginUser = async (req, res, next) => {
 
         //compare password
         const isMatch = await user.comparePasswords(password);
-        if(!isMatch){
+        if (!isMatch) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid credentials',
             })
-        }
+        };
+
+        user.password = undefined;
 
         return res.status(200).json({
             success: true,
