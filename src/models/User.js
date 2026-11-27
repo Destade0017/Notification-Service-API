@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import bcrypt from "bcrypt"
 
 export const userSchema = new Schema(
   {
@@ -15,6 +16,10 @@ export const userSchema = new Schema(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, "Please provide a valid email address"],
     },
+    password: {
+      type: String,
+       required: [true, "Password is required"],
+    },
     phoneNumber: {
       type: String,
       trim: true,
@@ -25,6 +30,16 @@ export const userSchema = new Schema(
     timestamps: true,
   }
 );
+
+userSchema.pre("save", async function () {
+  if(!this.isModified("password")) return;
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+//compare passwords
+userSchema.methods.comparePasswords = async function (userPassword) {
+  return await bcrypt.compare(userPassword, this.password);
+}
 
 export const User = mongoose.model("User", userSchema);
 

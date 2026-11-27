@@ -1,5 +1,6 @@
 import express from "express";
 import { errorHandler } from "./middlewares/error.middleware.js";
+import userRoutes from "./routes /user.routes.js";
 
 const app = express();
 
@@ -18,6 +19,9 @@ app.get("/health", (req, res) => {
         timestamps: new Date()
     })
 })
+
+//app routes 
+app.use("/api/users", userRoutes);
 
 app.use(errorHandler);
 
