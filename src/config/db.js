@@ -6,6 +6,6 @@ export const connnectDB = async () => {
         console.log(`MONGODB database connected successfully, Host: ${connectionInstance.connection.host}`)
     } catch (error) {
         console.error(`Database Connection Failed:`, error.message);
-        process.exist(1);
+        process.exit(1);
     }
 }
