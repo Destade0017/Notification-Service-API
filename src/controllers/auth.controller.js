@@ -84,6 +84,12 @@ export const loginUser = async (req, res, next) => {
 
         user.password = undefined;
 
+        await sendEmail({
+            to: user.email,
+            subject: `${user.name} you have been successfully logged in`,
+            text: `Hello ${user.name}, you logged in successfully at ${new Date()}`
+        })
+
         return res.status(200).json({
             success: true,
             message: "User successfully logged in!",
