@@ -31,6 +31,8 @@ export const registerUser = async (req, res, next) => {
             phoneNumber,
         });
 
+        const token = user.createToken();
+
         user.password = undefined;
 
         await sendEmail({

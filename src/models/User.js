@@ -1,5 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import bcrypt from "bcrypt"
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export const userSchema = new Schema(
   {
@@ -40,6 +41,15 @@ userSchema.pre("save", async function () {
 userSchema.methods.comparePasswords = async function (userPassword) {
   return await bcrypt.compare(userPassword, this.password);
 }
+
+//create token
+userSchema.methods.createToken = function () {
+  return jwt.sign(
+    {id: this.id },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
+  );
+};
 
 export const User = mongoose.model("User", userSchema);
 
