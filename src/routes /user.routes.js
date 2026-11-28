@@ -5,12 +5,13 @@ import {
   getUser,
   updateUser,
 } from "../controllers/user.controller.js";
+import { protect } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
-router.get("/", getAllUsers);
-router.get("/:id", getUser);
-router.put("/:id", updateUser);
-router.delete("/:id", deleteUser);
+router.get("/", protect, getAllUsers);
+router.get("/:id", protect, getUser);
+router.put("/:id", protect, updateUser);
+router.delete("/:id", protect, deleteUser);
 
 export default router;
