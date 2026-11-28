@@ -8,12 +8,12 @@ const getTransporter = async () => {
     const testAccount = await nodemailer.createTestAccount();
 
     transporter = nodemailer.createTransport({
-        host: "smtp.ethereal.email",
-        port: 587,
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_HOST) || 587,
         secure: false,
         auth: {
-            user: testAccount.user,
-            pass: testAccount.pass,
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
         }
     });
 
@@ -26,7 +26,7 @@ export const sendEmail = async ({ to, subject, text, html }) => {
         const mailTransporter = await getTransporter();
 
         const info = await mailTransporter.sendMail({
-            from: '"Notification Service" <no-reply@notificationservice.com>',
+            from: process.env.EMAIL_FROM || '"Notification Service" <no-reply@notificationservice.com>',
             to,
             subject,
             text,

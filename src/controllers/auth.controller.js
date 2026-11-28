@@ -44,6 +44,7 @@ export const registerUser = async (req, res, next) => {
         return res.status(201).json({
             success: true,
             message: "User successfully created!",
+            token,
             user,
         })
 
@@ -84,6 +85,9 @@ export const loginUser = async (req, res, next) => {
             })
         };
 
+        //generate token
+        const token = user.createToken();
+
         user.password = undefined;
 
         await sendEmail({
@@ -95,6 +99,7 @@ export const loginUser = async (req, res, next) => {
         return res.status(200).json({
             success: true,
             message: "User successfully logged in!",
+            token,
             data: user
         });
     } catch (error) {
