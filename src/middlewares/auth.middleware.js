@@ -24,7 +24,8 @@ export const protect = async(req, res, next) => {
     } catch (error) {
         return res.status(403).json({
             success: false,
-            message: "Invalid or Expired token"
+            message: "Invalid or Expired token",
+            error: error.message,
         })
     };
 };
