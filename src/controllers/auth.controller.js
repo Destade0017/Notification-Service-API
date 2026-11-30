@@ -1,4 +1,5 @@
 import { User } from "../models/User.js";
+import { emailQueue } from "../queues/email.queue.js";
 import { sendEmail } from "../services/email.service.js";
 
 //register a new user
@@ -35,10 +36,10 @@ export const registerUser = async (req, res, next) => {
 
         user.password = undefined;
 
-        await sendEmail({
+        await emailQueue.add("sendWelcomeEmail", {
             to: user.email,
             subject: "Welcome to Notification Service",
-            text: `Hello ${user.name}, your account has been created successfully`
+            text: `Hello ${user.name}, your account has been created successfully`,
         })
 
         return res.status(201).json({
