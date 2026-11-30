@@ -1,3 +1,4 @@
+import { text } from "express";
 import { User } from "../models/User.js";
 import { emailQueue } from "../queues/email.queue.js";
 import { sendEmail } from "../services/email.service.js";
@@ -36,11 +37,17 @@ export const registerUser = async (req, res, next) => {
 
         user.password = undefined;
 
-        await emailQueue.add("sendWelcomeEmail", {
+        // await emailQueue.add("sendWelcomeEmail", {
+        //     to: user.email,
+        //     subject: "Welcome to Notification Service",
+        //     text: `Hello ${user.name}, your account has been created successfully`,
+        // });
+
+         await emailQueue.add("sendRegistrationEmail", {
+            name: user.name,
             to: user.email,
-            subject: "Welcome to Notification Service",
-            text: `Hello ${user.name}, your account has been created successfully`,
-        })
+            subject: user.subject
+        });
 
         return res.status(201).json({
             success: true,
@@ -91,11 +98,17 @@ export const loginUser = async (req, res, next) => {
 
         user.password = undefined;
 
-        await sendEmail({
+        // await sendEmail({
+        //     to: user.email,
+        //     subject: `${user.name} you have been successfully logged in`,
+        //     text: `Hello ${user.name}, you logged in successfully at ${new Date()}`
+        // })
+
+          await emailQueue.add("sendWelcomeEmail", {
+            name: user.name,
             to: user.email,
-            subject: `${user.name} you have been successfully logged in`,
-            text: `Hello ${user.name}, you logged in successfully at ${new Date()}`
-        })
+            subject: user.subject
+        });
 
         return res.status(200).json({
             success: true,

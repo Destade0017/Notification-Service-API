@@ -1,5 +1,5 @@
 
-export const errorHandler = async (req, res) => {
+export const errorHandler = async (err, req, res, next) => {
     const statusCode = err.statusCode || 500;
 
     res.status(statusCode).json({
