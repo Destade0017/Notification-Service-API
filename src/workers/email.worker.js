@@ -1,5 +1,6 @@
 import { Worker } from "bullmq";
 import { sendEmail } from "../services/email.service.js";
+import { redisConnection } from "../config/redis.js";
 
 export const emailWorker = new Worker(
     "emailQueue", async (job) => {
@@ -15,9 +16,6 @@ export const emailWorker = new Worker(
         console.log(`Worker completed job ${job.id}`);
     },
     {
-        connection: {
-            host: "127.0.0.1",
-            port: 6379,
-        },
+        connection: redisConnection,
     }
 );
