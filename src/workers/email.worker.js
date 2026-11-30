@@ -1,0 +1,23 @@
+import { Worker } from "bullmq";
+import { sendEmail } from "../services/email.service.js";
+
+export const emailWorker = new Worker(
+    "emailQueue", async (job) => {
+        console.log(`Worker picked up job ${job.id}: Sending email to ${job.data.to}...`);
+
+        await sendEmail({
+            to: job.data.to,
+            subject: job.data.subject,
+            text: job.data.text,
+            html: job.data.html,
+        });
+
+        console.log(`Worker completed job ${job.id}`);
+    },
+    {
+        connection: {
+            host: "127.0.0.1",
+            port: 6379,
+        },
+    }
+);
